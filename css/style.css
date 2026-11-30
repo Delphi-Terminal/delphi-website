@@ -2301,6 +2301,21 @@ input {
     pointer-events: auto;
   }
 
+  .ship-fold__pin::before {
+    content: "Our process";
+    display: block;
+    margin-top: 0.35rem;
+    padding: 0.95rem 1rem;
+    background: #000;
+    color: #fff;
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-align: center;
+  }
+
   .ship-fold__pin .ship-hero__dots,
   .ship-fold__pin .ship-split {
     display: none;
@@ -3198,12 +3213,16 @@ input {
   .ship-rate__sentence {
     order: 1;
     margin-bottom: 1.35rem;
-    font-size: clamp(1.55rem, 7.4vw, 1.9rem);
-    line-height: 1.45;
+    font-size: clamp(1.8rem, 8vw, 2.15rem);
+    line-height: 1.4;
   }
 
   .ship-rate__line {
     display: block;
+  }
+
+  .ship-rate__line:nth-child(2) {
+    white-space: nowrap;
   }
 
   .ship-rate__field--load,
@@ -3609,11 +3628,11 @@ input {
 
 @media (max-width: 900px) {
   .ship-hero--1 {
-    padding: 3rem 1.5rem;
+    padding: 2.15rem 1.5rem 2rem;
   }
 
   .ship-intro__gripes {
-    margin-top: 3rem;
+    margin-top: 1.35rem;
   }
 
   .ship-intro__title {
