@@ -1851,14 +1851,31 @@ function initShipMark() {
     const hero1End = hero1.getBoundingClientRect().top + window.scrollY + hero1.offsetHeight;
     const release = fold.getBoundingClientRect().top + window.scrollY + fold.offsetHeight - window.innerHeight;
     const room = Math.max(window.innerHeight, release - hero1End);
-    const gatherEnd = hero1End + room * 0.52;
+    const gatherEnd = hero1End + room * 0.34;
     const wordT = smooth(clamp01(window.scrollY / Math.max(1, gatherEnd)));
     const after = clamp01((window.scrollY - gatherEnd) / Math.max(1, release - gatherEnd));
-    const reveal = smooth(clamp01(after / 0.8));
+    const reveal = smooth(clamp01(after / 0.45));
     return { wordT, reveal };
   }
 
+  const narrow = window.matchMedia("(max-width: 900px)");
+
+  function showBoxes() {
+    fold.style.setProperty("--ship-reveal", "1");
+    fold.classList.add("is-open");
+    if (open === true) return;
+    open = true;
+    for (const box of boxes) {
+      const opener = box.querySelector(".ship-box__open");
+      if (opener) opener.removeAttribute("tabindex");
+    }
+  }
+
   function layout() {
+    if (narrow.matches) {
+      showBoxes();
+      return;
+    }
     width = pin.clientWidth;
     height = pin.clientHeight;
     const dpr = window.devicePixelRatio || 1;
@@ -1988,6 +2005,10 @@ function initShipMark() {
   }
 
   function draw() {
+    if (narrow.matches) {
+      showBoxes();
+      return;
+    }
     const idle = { wordT: 0, reveal: 0 };
     const { wordT, reveal } = logoReady ? phases() : idle;
     fold.style.setProperty("--ship-reveal", reveal.toFixed(4));
