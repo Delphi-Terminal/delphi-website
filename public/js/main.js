@@ -1446,6 +1446,32 @@ function initSiteMenu() {
     }
   });
   mobile.addEventListener("change", () => setOpen(false));
+
+  // The header slides away while the page moves down and comes back on the
+  // way up. It stays put while the menu is open and at the top of the page.
+  let lastY = window.scrollY;
+  function onScroll() {
+    if (!mobile.matches) {
+      header.classList.remove("is-header-hidden");
+      document.documentElement.style.removeProperty("--header-h");
+      lastY = window.scrollY;
+      return;
+    }
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (header.classList.contains("is-menu-open") || y < 8) {
+      header.classList.remove("is-header-hidden");
+    } else if (delta > 8 && y > header.offsetHeight) {
+      header.classList.add("is-header-hidden");
+    } else if (delta < -8) {
+      header.classList.remove("is-header-hidden");
+    }
+    lastY = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
 }
 
 initSiteMenu();

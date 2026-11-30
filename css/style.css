@@ -1599,8 +1599,26 @@ input {
   }
 
   .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 40;
     justify-content: center;
     padding: 1.1rem 1.25rem;
+    transition: transform 0.28s ease;
+  }
+
+  body {
+    padding-top: var(--header-h, 4.8rem);
+  }
+
+  .site-header.is-header-hidden {
+    transform: translateY(-100%);
+  }
+
+  .site-header.is-menu-open {
+    transform: none;
   }
 
   .site-menu-toggle {
@@ -2328,7 +2346,7 @@ input {
     flex-direction: column;
     gap: 0.65rem;
     opacity: 1;
-    padding: 0.75rem 1rem 1.25rem;
+    padding: 0.75rem 1rem 2.4rem;
     background: #000;
   }
 
@@ -2522,6 +2540,13 @@ input {
 
 @media (prefers-reduced-motion: reduce) {
   .page-shippers .site-header.is-docked {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shippers .site-header.is-docked {
+    z-index: 40;
     animation: none;
   }
 }
@@ -3198,7 +3223,7 @@ input {
   .ship-hero.ship-rate {
     min-height: 0;
     align-items: flex-start;
-    padding: 2.25rem 1.15rem 2.5rem;
+    padding: 4rem 1.15rem 4.25rem;
   }
 
   .ship-rate__form {
@@ -3244,6 +3269,7 @@ input {
     width: 5.15ch;
     padding-right: 0;
     padding-left: 0;
+    text-align: center;
   }
 
   .ship-rate__pick {
