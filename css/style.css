@@ -1817,7 +1817,7 @@ input {
     align-items: center;
     width: 100%;
     text-align: center;
-    transform: translateY(2.75rem);
+    transform: translateY(3.85rem);
   }
 
   .hero__line {
@@ -4173,7 +4173,7 @@ input {
 
   .carriers-qualify {
     max-width: 30rem;
-    margin-top: -0.55rem;
+    margin-top: -1.15rem;
   }
 
   .carriers-qualify__title {
@@ -4218,6 +4218,67 @@ input {
   .carriers-hero__stats strong {
     margin-bottom: 0.25rem;
     font-size: 1.55rem;
+  }
+}
+
+/* Short phones (iPhone SE 1st gen, 360×640). Taller phones keep the looser layout. */
+@media (max-width: 900px) and (max-height: 640px) {
+  .hero__copy:not(.hero__copy--story) {
+    transform: translateY(0.55rem);
+  }
+
+  .hero__stage:not(.hero__stage--story) {
+    gap: 1.15rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .hero__line {
+    font-size: clamp(2.15rem, 10vw, 2.6rem);
+  }
+
+  .quote {
+    transform: none;
+  }
+
+  .carriers-hero {
+    gap: 0.45rem;
+    padding: 0.7rem 1.15rem 0.4rem;
+  }
+
+  .carriers-hero__copy {
+    gap: 0.45rem;
+  }
+
+  .carriers-hero__title {
+    font-size: 1.9rem;
+  }
+
+  .carriers-hero__stats {
+    gap: 0.4rem;
+    padding-top: 0.55rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .carriers-hero__stats strong {
+    font-size: 1.2rem;
+  }
+
+  .carriers-qualify {
+    margin-top: -0.35rem;
+  }
+
+  .carriers-qualify__title {
+    padding: 0.7rem 1rem 0.45rem;
+  }
+
+  .carriers-qualify__item {
+    padding: 0.5rem 1rem;
+  }
+
+  .carriers-qualify__foot {
+    gap: 0.4rem;
+    padding: 0.6rem 1rem 0.7rem;
   }
 }
 
