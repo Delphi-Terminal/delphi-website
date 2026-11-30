@@ -4173,6 +4173,7 @@ input {
 
   .carriers-qualify {
     max-width: 30rem;
+    margin-top: -0.55rem;
   }
 
   .carriers-qualify__title {
