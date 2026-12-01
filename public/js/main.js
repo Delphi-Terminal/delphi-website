@@ -1163,8 +1163,10 @@ function initHubNetwork() {
     const y = window.scrollY;
     if (heroCopy) {
       const leave = Math.min(1, Math.max(0, y / (vh * 0.42)));
+      // Resting offset is wiped if this stays at 0: the CSS translate never shows.
+      const drop = vh <= 640 ? 8 : 28;
       heroCopy.style.opacity = String(1 - leave);
-      heroCopy.style.transform = `translateY(${(-leave * 42).toFixed(1)}px)`;
+      heroCopy.style.transform = `translateY(${(drop - leave * 42).toFixed(1)}px)`;
     }
     if (heroFacts) {
       const leave = Math.min(1, Math.max(0, (y - vh * 0.06) / (vh * 0.4)));
