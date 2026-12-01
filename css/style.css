@@ -212,23 +212,23 @@ a.modes__box:focus-visible {
 }
 
 .modes__box--ftl {
-  --photo: url("/ftl-truck.jpg");
+  --photo: url("/ftl-truck.webp");
 }
 
 .modes__box--ltl {
-  --photo: url("/ltl-dock.jpg");
+  --photo: url("/ltl-dock.webp");
 }
 
 .modes__box--ptl {
-  --photo: url("/ptl-truck.jpg");
+  --photo: url("/ptl-truck.webp");
 }
 
 .modes__box--intermodal {
-  --photo: url("/intermodal-containers.jpg?v=2");
+  --photo: url("/intermodal-containers.webp");
 }
 
 .modes__box--rail {
-  --photo: url("/rail-train.jpg");
+  --photo: url("/rail-train.webp");
 }
 
 /* Hero blue (.shell::before's base color), full width above the footer. */
@@ -2159,7 +2159,7 @@ input {
   left: 0;
   width: calc(var(--ship-x) * 1%);
   height: calc(var(--ship-y) * 1%);
-  background: #111 url("/book-it.png") center / cover no-repeat;
+  background: #111 url("/book-it.webp") center / cover no-repeat;
   color: #fff;
   /* The circle bites the inner corner so Our Process stays clear. */
   -webkit-mask-image: radial-gradient(
@@ -2179,7 +2179,7 @@ input {
   left: calc(var(--ship-x) * 1%);
   width: calc(100% - var(--ship-x) * 1%);
   height: calc(var(--ship-y) * 1%);
-  background: #111 url("/move-it.jpg") center / cover no-repeat;
+  background: #111 url("/move-it.webp") center / cover no-repeat;
   color: #fff;
   -webkit-mask-image: radial-gradient(
     circle at 0% 100%,
@@ -2198,7 +2198,7 @@ input {
   left: 0;
   width: 100%;
   height: calc(100% - var(--ship-y) * 1%);
-  background: #111 url("/forget-it.jpg") center / cover no-repeat;
+  background: #111 url("/forget-it.webp") center / cover no-repeat;
   color: #fff;
   -webkit-mask-image: radial-gradient(
     circle at calc(var(--ship-x) * 1%) 0%,
@@ -2377,15 +2377,15 @@ input {
   }
 
   .ship-fold__pin .ship-box--book .ship-box__open {
-    background-image: url("/book-it.png");
+    background-image: url("/book-it.webp");
   }
 
   .ship-fold__pin .ship-box--move .ship-box__open {
-    background-image: url("/move-it.jpg");
+    background-image: url("/move-it.webp");
   }
 
   .ship-fold__pin .ship-box--forget .ship-box__open {
-    background-image: url("/forget-it.jpg");
+    background-image: url("/forget-it.webp");
   }
 
   .ship-fold__pin .ship-box__text,
@@ -4340,7 +4340,8 @@ input {
   background: #fff;
 }
 
-.page-mission .intro {
+.page-mission .intro,
+.page-mode .intro {
   background: #000;
 }
 
@@ -5609,4 +5610,348 @@ input {
 .book-form .quote-field__label {
   font-family: "Cabinet Grotesk Medium", "Cabinet Grotesk", sans-serif;
   font-weight: 500;
+}
+
+/* Freight-mode and contact pages: the mission page's black hero, then a white
+   reading column with a photo and quick facts pinned beside it. */
+.mode-body {
+  padding: 6rem calc(var(--page-pad-right) + 3.5rem) 6.5rem var(--gutter-left);
+  background: #fff;
+  color: #000;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+.mode-body__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: 5rem;
+  align-items: start;
+}
+
+.mode-body h2 {
+  margin-bottom: 1rem;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: clamp(1.8rem, calc(2.4 * var(--vw)), 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #0b3a8c;
+}
+
+.mode-body p,
+.mode-list li {
+  font-size: clamp(1rem, calc(1.15 * var(--vw)), 1.2rem);
+  line-height: 1.6;
+}
+
+.mode-body p + p {
+  margin-top: 0.85em;
+}
+
+.mode-body p a,
+.mode-list a {
+  color: #0b3a8c;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mode-section {
+  max-width: 50rem;
+  scroll-margin-top: 2rem;
+}
+
+.mode-section + .mode-section {
+  margin-top: 3.5rem;
+}
+
+.mode-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  list-style: none;
+}
+
+.mode-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.mode-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #0b3a8c;
+}
+
+.mode-list strong {
+  font-weight: 500;
+}
+
+.mode-body__side {
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.mode-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.mode-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mode-facts > div:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mode-facts dt {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.mode-facts dd {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.mode-facts--wide {
+  max-width: 50rem;
+}
+
+.mode-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  background: #0b3a8c;
+  color: #fff;
+}
+
+.mode-cta__title {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.mode-body .mode-cta p:not(.mode-cta__title) {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mode-cta__btn {
+  margin-top: 0.5rem;
+  padding: 0.95rem 1.4rem;
+  background: #fff;
+  color: #0b3a8c;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: opacity 160ms ease;
+}
+
+.mode-cta__btn:hover {
+  opacity: 0.85;
+}
+
+.mode-cta__link {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+.mode-faq,
+.mode-more,
+.contact-block + .contact-block {
+  margin-top: 6rem;
+}
+
+.mode-faq {
+  max-width: 62rem;
+}
+
+.mode-faq__item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.mode-faq__item:first-of-type {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.mode-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.3rem 0;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.mode-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.mode-faq__item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #0b3a8c;
+  transition: transform 200ms ease;
+}
+
+.mode-faq__item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.mode-faq__item p {
+  max-width: 52rem;
+  padding-bottom: 1.5rem;
+}
+
+.mode-more ul,
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.mode-more a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border: 1.5px solid #111;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.mode-more svg {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mode-more a:hover,
+.contact-card:hover {
+  background: #111;
+  color: #fff;
+}
+
+.contact-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 62rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  border: 1.5px solid #111;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.contact-card__label {
+  font-size: 0.9rem;
+  color: #555;
+  transition: color 160ms ease;
+}
+
+.contact-card:hover .contact-card__label,
+.contact-card:hover .contact-card__note {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.contact-card__value {
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: clamp(1.15rem, calc(1.6 * var(--vw)), 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.contact-card__note {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+  transition: color 160ms ease;
+}
+
+.contact-block > p {
+  max-width: 50rem;
+}
+
+@media (max-width: 900px) {
+  .mode-body {
+    padding: 3.5rem 1.5rem 4.5rem;
+  }
+
+  .mode-body__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .mode-body__side {
+    position: static;
+  }
+
+  .mode-faq,
+  .mode-more,
+  .contact-block + .contact-block {
+    margin-top: 4rem;
+  }
+
+  .mode-faq__item summary {
+    font-size: 1.15rem;
+  }
+
+  .mode-more ul,
+  .contact-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .mode-more ul,
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-faq__item summary::after {
+    transition: none;
+  }
 }
